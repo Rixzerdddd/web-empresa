@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DENSI GAS | Expertos en Energía</title>
+  <title>DENSI GAS | Abastecimiento de GLP, Combustibles e Instalaciones</title>
   <style>
     :root {
       --azul-oscuro: #082f49;
@@ -28,14 +28,14 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
     }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: white; }
     .brand img { height: 52px; background: white; padding: 4px 8px; border-radius: 6px; }
     .brand-text h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
     .brand-text span { font-size: 12px; color: #cbd5e1; display: block; }
 
-    nav { display: flex; gap: 24px; align-items: center; }
+    nav { display: flex; gap: 20px; align-items: center; }
     nav a { color: white; text-decoration: none; font-weight: 500; font-size: 15px; transition: color 0.3s; }
     nav a:hover { color: #4ade80; }
     .nav-btn { background: var(--naranja); padding: 8px 18px; border-radius: 5px; font-weight: bold; }
@@ -45,18 +45,19 @@
     .hero { position: relative; background: #000; }
     .hero img { width: 100%; max-height: 480px; object-fit: cover; opacity: 0.85; display: block; }
     .hero-overlay {
-      background: linear-gradient(90deg, rgba(8,47,73,0.92) 0%, rgba(8,47,73,0.65) 100%);
+      background: linear-gradient(90deg, rgba(8,47,73,0.95) 0%, rgba(8,47,73,0.72) 100%);
       color: white;
-      padding: 40px 5%;
+      padding: 45px 5%;
       text-align: center;
     }
-    .hero-overlay h2 { font-size: 32px; margin: 0 0 10px; }
-    .hero-overlay p { font-size: 18px; max-width: 700px; margin: 0 auto 25px; color: #e2e8f0; }
+    .hero-overlay h2 { font-size: 32px; margin: 0 0 12px; }
+    .hero-overlay p { font-size: 18px; max-width: 780px; margin: 0 auto 28px; color: #e2e8f0; }
+    .hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
     .btn-principal {
       display: inline-block;
       background: var(--verde);
       color: white;
-      padding: 14px 30px;
+      padding: 14px 28px;
       text-decoration: none;
       border-radius: 6px;
       font-weight: bold;
@@ -64,35 +65,119 @@
       transition: transform 0.2s, background 0.3s;
     }
     .btn-principal:hover { background: #15803d; transform: translateY(-2px); }
+    .btn-secundario {
+      display: inline-block;
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      padding: 12px 26px;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn-secundario:hover { background: white; color: var(--azul-oscuro); }
 
     /* Secciones generales */
     section { padding: 60px 5%; max-width: 1200px; margin: 0 auto; }
     .section-title { text-align: center; margin-bottom: 45px; }
     .section-title h2 { font-size: 28px; color: var(--azul-oscuro); margin-bottom: 8px; }
+    .section-title p { color: #64748b; max-width: 650px; margin: 10px auto 0; }
     .section-title .line { width: 60px; height: 4px; background: var(--naranja); margin: 0 auto; border-radius: 2px; }
 
     /* Nosotros y Estadísticas */
-    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; align-items: center; }
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 35px; align-items: center; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; text-align: center; }
-    .stat-box { background: var(--gris-claro); padding: 20px 10px; border-radius: 8px; border-bottom: 4px solid var(--verde); }
-    .stat-box h3 { font-size: 28px; color: var(--azul-oscuro); margin: 0; }
+    .stat-box { background: var(--gris-claro); padding: 22px 10px; border-radius: 8px; border-bottom: 4px solid var(--verde); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .stat-box h3 { font-size: 26px; color: var(--azul-oscuro); margin: 0; }
     .stat-box p { margin: 5px 0 0; font-size: 13px; font-weight: bold; color: #64748b; }
 
     /* Tarjetas de Servicios */
     .bg-light { background: var(--gris-claro); max-width: 100%; }
-    .services-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+    .services-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
     .card {
       background: white;
-      padding: 30px;
+      padding: 28px;
       border-radius: 10px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.06);
       border-top: 4px solid var(--azul-medio);
       transition: transform 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .card:hover { transform: translateY(-5px); }
-    .card-icon { font-size: 36px; margin-bottom: 15px; }
-    .card h3 { color: var(--azul-oscuro); margin-top: 0; }
-    .card ul { padding-left: 20px; color: #475569; }
+    .card:hover { transform: translateY(-5px); border-top-color: var(--naranja); }
+    .card-icon { font-size: 36px; margin-bottom: 12px; }
+    .card h3 { color: var(--azul-oscuro); margin-top: 0; font-size: 20px; }
+    .card ul { padding-left: 18px; color: #475569; margin-bottom: 0; }
+    .card ul li { margin-bottom: 6px; }
+
+    /* Galería de Fotos */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      cursor: pointer;
+      background: #082f49;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease, opacity 0.3s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.07);
+      opacity: 0.9;
+    }
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(8,47,73,0.95));
+      color: white;
+      padding: 25px 15px 12px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    /* Modal para ampliar fotos */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      flex-direction: column;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90%; max-height: 80vh; border-radius: 8px; box-shadow: 0 0 25px rgba(0,0,0,0.5); }
+    .lightbox p { color: white; margin-top: 12px; font-size: 16px; }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 36px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Sectores que atendemos */
+    .sectors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; }
+    .sector-item { background: white; padding: 20px; border-radius: 8px; font-weight: bold; color: var(--azul-oscuro); border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
 
     /* Contacto */
     .contact-box {
@@ -101,18 +186,21 @@
       border-radius: 12px;
       padding: 40px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 30px;
-      align-items: center;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 35px;
+      align-items: start;
     }
-    .contact-info p { margin: 12px 0; font-size: 16px; }
-    .contact-form input, .contact-form textarea {
+    .contact-info p { margin: 14px 0; font-size: 16px; }
+    .contact-info a { color: #4ade80; text-decoration: none; }
+    .contact-info a:hover { text-decoration: underline; }
+    .contact-form input, .contact-form select, .contact-form textarea {
       width: 100%;
       padding: 12px;
       margin-bottom: 12px;
       border: none;
       border-radius: 6px;
       font-family: inherit;
+      font-size: 14px;
     }
     .contact-form button {
       width: 100%;
@@ -124,6 +212,7 @@
       font-weight: bold;
       border-radius: 6px;
       cursor: pointer;
+      transition: background 0.3s;
     }
     .contact-form button:hover { background: #c2410c; }
 
@@ -134,7 +223,7 @@
       right: 25px;
       background: #25d366;
       color: white;
-      padding: 14px 20px;
+      padding: 14px 22px;
       border-radius: 50px;
       text-decoration: none;
       font-weight: bold;
@@ -143,14 +232,16 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      font-size: 15px;
     }
     .whatsapp-float:hover { background: #1ebe5d; }
 
-    footer { background: #041b2d; color: #94a3b8; text-align: center; padding: 25px; font-size: 14px; }
+    footer { background: #041b2d; color: #94a3b8; text-align: center; padding: 25px 5%; font-size: 14px; }
 
     @media (max-width: 768px) {
       nav { display: none; }
       .hero-overlay h2 { font-size: 24px; }
+      .contact-box { padding: 25px; }
     }
   </style>
 </head>
@@ -168,7 +259,8 @@
     <nav>
       <a href="#nosotros">Nosotros</a>
       <a href="#servicios">Servicios</a>
-      <a href="#seguridad">Seguridad</a>
+      <a href="#galeria">Galería</a>
+      <a href="#sectores">Sectores</a>
       <a href="#contacto" class="nav-btn">Cotizar Ahora</a>
     </nav>
   </header>
@@ -177,35 +269,38 @@
   <div class="hero">
     <img src="densigas-banner.webp.jpg" alt="Flota Densigas">
     <div class="hero-overlay">
-      <h2>Abastecimiento y Transporte Seguro de Gas Combustible</h2>
-      <p>Soluciones energéticas eficientes para la industria, el comercio y grandes consumidores con flota moderna y certificada.</p>
-      <a class="btn-principal" href="https://wa.me/51999999999?text=Hola%20Densigas,%20quisiera%20solicitar%20una%20cotizaci%C3%B3n" target="_blank">Solicitar Cotización por WhatsApp</a>
+      <h2>Abastecimiento de GLP, Combustibles e Instalaciones Industriales</h2>
+      <p>Soluciones energéticas integrales para todo tipo de empresas en Lima y a nivel nacional. Suministro seguro, montaje de redes y asesoramiento técnico especializado en GLP.</p>
+      <div class="hero-buttons">
+        <a class="btn-principal" href="https://wa.me/51927447789?text=Hola%20DENSI%20GAS,%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20para%20mi%20empresa." target="_blank">Cotizar por WhatsApp</a>
+        <a class="btn-secundario" href="#galeria">Ver Galería</a>
+      </div>
     </div>
   </div>
 
   <!-- Sección Nosotros -->
   <section id="nosotros">
     <div class="section-title">
-      <h2>¿Por qué elegir Densigas?</h2>
+      <h2>¿Por qué elegir DENSI GAS?</h2>
       <div class="line"></div>
     </div>
     <div class="about-grid">
       <div>
-        <p>En <strong>DENSI GAS</strong> somos especialistas en el suministro, transporte y gestión integral de gas combustible. Contamos con cisternas de alta capacidad y personal técnico altamente calificado para garantizar un abastecimiento puntual, continuo y bajo los más estrictos estándares de seguridad.</p>
-        <p>Nuestro compromiso es impulsar la productividad de tu empresa optimizando tus costos energéticos.</p>
+        <p>En <strong>DENSI GAS</strong> brindamos soluciones completas en abastecimiento de <strong>Gas Licuado de Petróleo (GLP) y combustibles</strong> para empresas de todos los rubros. Desde Villa El Salvador atendemos con rapidez y puntualidad a industrias, comercios y proyectos corporativos.</p>
+        <p>Acompañamos a tu empresa en cada etapa: desde el asesoramiento técnico y normativo hasta la instalación de tanques estacionarios, redes internas y el suministro continuo con unidades certificadas.</p>
       </div>
       <div class="stats">
         <div class="stat-box">
           <h3>100%</h3>
-          <p>Seguridad Certificada</p>
+          <p>Seguridad y Normativa</p>
         </div>
         <div class="stat-box">
-          <h3>24/7</h3>
-          <p>Atención y Soporte</p>
+          <h3>GLP</h3>
+          <p>Y Combustibles</p>
         </div>
         <div class="stat-box">
-          <h3>Flota</h3>
-          <p>Propia y Moderna</p>
+          <h3>360°</h3>
+          <p>Asesoría e Instalación</p>
         </div>
       </div>
     </div>
@@ -217,82 +312,168 @@
       <div class="section-title">
         <h2>Nuestros Servicios</h2>
         <div class="line"></div>
+        <p>Cubrimos todas las necesidades energéticas de tu empresa con personal calificado y cumplimiento estricto de seguridad.</p>
       </div>
       <div class="services-grid">
         <div class="card">
-          <div class="card-icon">🚛</div>
-          <h3>Transporte de Gas a Granel</h3>
-          <p>Distribución segura mediante camiones cisterna equipados con sistemas de medición precisa y monitoreo GPS en tiempo real.</p>
+          <div>
+            <div class="card-icon">🚛</div>
+            <h3>Abastecimiento de GLP</h3>
+            <p>Suministro continuo y programado de GLP a granel para tanques estacionarios de empresas, industrias y comercios.</p>
+          </div>
           <ul>
-            <li>Entregas programadas y de emergencia</li>
-            <li>Cobertura regional y nacional</li>
+            <li>Entregas puntuales y medición exacta</li>
+            <li>Atención de pedidos programados y urgentes</li>
+            <li>Unidades cisterna modernas y certificadas</li>
           </ul>
         </div>
+
         <div class="card">
-          <div class="card-icon">🏭</div>
-          <h3>Suministro Industrial y Comercial</h3>
-          <p>Abastecimiento continuo para plantas industriales, agroindustria, hoteles, restaurantes y centros comerciales.</p>
+          <div>
+            <div class="card-icon">⛽</div>
+            <h3>Abastecimiento de Combustibles</h3>
+            <p>Distribución directa de combustibles líquidos para flotas vehiculares, maquinaria pesada, grupos electrógenos y plantas.</p>
+          </div>
           <ul>
-            <li>Precios competitivos por volumen</li>
-            <li>Control de stock y telemetría</li>
+            <li>Suministro directo en obra o planta</li>
+            <li>Control de calidad y despacho seguro</li>
+            <li>Atención a todo tipo de empresas</li>
           </ul>
         </div>
+
         <div class="card">
-          <div class="card-icon">🛠️</div>
-          <h3>Instalación y Mantenimiento</h3>
-          <p>Diseño, montaje y mantenimiento preventivo de tanques estacionarios y redes de gas bajo normativa vigente.</p>
+          <div>
+            <div class="card-icon">🛠️</div>
+            <h3>Instalaciones de GLP</h3>
+            <p>Diseño, montaje y mantenimiento de sistemas de GLP industrial y comercial bajo las normas técnicas vigentes.</p>
+          </div>
           <ul>
-            <li>Certificación técnica</li>
-            <li>Inspección y pruebas de hermeticidad</li>
+            <li>Instalación de tanques estacionarios y redes</li>
+            <li>Mantenimiento preventivo y correctivo</li>
+            <li>Pruebas de hermeticidad y operatividad</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-icon">📋</div>
+            <h3>Asesoramiento en GLP</h3>
+            <p>Consultoría integral para proyectos nuevos, ampliaciones y adecuación normativa de instalaciones de gas.</p>
+          </div>
+          <ul>
+            <li>Evaluación técnica y dimensionamiento</li>
+            <li>Asesoría para trámites y certificaciones</li>
+            <li>Optimización de consumo energético</li>
           </ul>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Sección Seguridad -->
-  <section id="seguridad">
+  <!-- Galería de Fotos -->
+  <section id="galeria">
     <div class="section-title">
-      <h2>Compromiso con la Seguridad</h2>
+      <h2>Galería de Operaciones y Flota</h2>
       <div class="line"></div>
+      <p>Haz clic en cualquier imagen para ampliarla y conocer nuestro trabajo en campo.</p>
     </div>
-    <p style="text-align: center; max-width: 800px; margin: 0 auto;">
-      Todas nuestras unidades cumplen rigurosamente con las normativas de transporte de materiales peligrosos, válvulas de cierre rápido, extintores certificados y protocolos de prevención de riesgos en cada descarga.
-    </p>
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="abrirFoto(this)">
+        <img src="foto1.jpg" onerror="this.src='densigas-banner.webp.jpg'" alt="Flota de camiones cisterna DENSI GAS">
+        <div class="gallery-caption">Flota de Transporte y Abastecimiento GLP</div>
+      </div>
+      <div class="gallery-item" onclick="abrirFoto(this)">
+        <img src="foto2.jpg" onerror="this.src='densigas-banner.webp.jpg'" alt="Abastecimiento de combustibles a empresas">
+        <div class="gallery-caption">Abastecimiento de Combustibles a Empresas</div>
+      </div>
+      <div class="gallery-item" onclick="abrirFoto(this)">
+        <img src="foto3.jpg" onerror="this.src='densigas-banner.webp.jpg'" alt="Instalación de tanques y redes de GLP">
+        <div class="gallery-caption">Instalación de Tanques y Redes de GLP</div>
+      </div>
+      <div class="gallery-item" onclick="abrirFoto(this)">
+        <img src="foto4.jpg" onerror="this.src='densigas-banner.webp.jpg'" alt="Asesoramiento técnico y seguridad en GLP">
+        <div class="gallery-caption">Asesoramiento Técnico y Supervisión</div>
+      </div>
+    </div>
   </section>
+
+  <!-- Visor de imagen ampliada -->
+  <div class="lightbox" id="lightbox" onclick="cerrarFoto()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="Vista ampliada">
+    <p id="lightbox-text"></p>
+  </div>
+
+  <!-- Sectores que atendemos -->
+  <div class="bg-light" id="sectores">
+    <section>
+      <div class="section-title">
+        <h2>Abastecemos a Todo Tipo de Empresas</h2>
+        <div class="line"></div>
+      </div>
+      <div class="sectors-grid">
+        <div class="sector-item">🏭 Plantas Industriales</div>
+        <div class="sector-item">🍽️ Restaurantes y Hoteles</div>
+        <div class="sector-item">🏗️ Construcción y Maquinaria</div>
+        <div class="sector-item">🚚 Flotas y Transporte</div>
+        <div class="sector-item">🏬 Centros Comerciales</div>
+        <div class="sector-item">🌾 Agroindustria y Avícolas</div>
+      </div>
+    </section>
+  </div>
 
   <!-- Sección Contacto -->
   <section id="contacto">
     <div class="contact-box">
       <div class="contact-info">
         <h2 style="margin-top: 0;">Contáctanos</h2>
-        <p>¿Necesitas abastecimiento para tu empresa o proyecto? Escríbenos y un asesor te atenderá de inmediato.</p>
-        <p>📍 <strong>Dirección:</strong> Av. Principal Industrial 123, Lima - Perú</p>
-        <p>📞 <strong>Teléfono / WhatsApp:</strong> +51 999 999 999</p>
-        <p>✉️ <strong>Correo:</strong> ventas@densigas.com</p>
-        <p>🕒 <strong>Horario:</strong> Lunes a Sábado: 8:00 AM - 6:00 PM (Emergencias 24h)</p>
+        <p>Solicita tu cotización de GLP, combustibles, instalación o asesoría técnica. Nuestro equipo te responderá a la brevedad.</p>
+        <p>📍 <strong>Dirección:</strong> Villa El Salvador, Lima - Perú</p>
+        <p>📞 <strong>Teléfono / WhatsApp:</strong> <a href="tel:+51927447789">+51 927 447 789</a></p>
+        <p>✉️ <strong>Correo:</strong> <a href="mailto:administracion@carhumza.com.pe">administracion@carhumza.com.pe</a></p>
+        <p>🕒 <strong>Atención:</strong> Lunes a Sábado (Atención comercial y soporte a empresas)</p>
       </div>
       <div class="contact-form">
-        <h3 style="margin-top: 0;">Envíanos un mensaje</h3>
-        <form action="mailto:ventas@densigas.com" method="post" enctype="text/plain">
-          <input type="text" name="Nombre" placeholder="Tu nombre o empresa" required>
-          <input type="tel" name="Telefono" placeholder="Tu teléfono / WhatsApp" required>
-          <textarea name="Mensaje" rows="4" placeholder="¿Qué servicio o volumen de gas necesitas?" required></textarea>
-          <button type="submit">Enviar Consulta</button>
+        <h3 style="margin-top: 0;">Envíanos tu consulta</h3>
+        <form action="mailto:administracion@carhumza.com.pe" method="post" enctype="text/plain">
+          <input type="text" name="Empresa_o_Nombre" placeholder="Nombre de tu empresa o contacto" required>
+          <input type="tel" name="Telefono" placeholder="Teléfono / WhatsApp de contacto" required>
+          <select name="Servicio_Requerido">
+            <option value="Abastecimiento de GLP">Abastecimiento de GLP</option>
+            <option value="Abastecimiento de Combustibles">Abastecimiento de Combustibles</option>
+            <option value="Instalacion de GLP">Instalación de GLP</option>
+            <option value="Asesoramiento en GLP">Asesoramiento relacionado al GLP</option>
+          </select>
+          <textarea name="Mensaje" rows="3" placeholder="Cuéntanos qué necesitas (ubicación, volumen aproximado o tipo de proyecto)" required></textarea>
+          <button type="submit">Enviar Solicitud por Correo</button>
         </form>
       </div>
     </div>
   </section>
 
   <!-- Botón flotante de WhatsApp -->
-  <a href="https://wa.me/51999999999?text=Hola%20Densigas,%20deseo%20informaci%C3%B3n" class="whatsapp-float" target="_blank">
-    💬 WhatsApp
+  <a href="https://wa.me/51927447789?text=Hola%20DENSI%20GAS,%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios" class="whatsapp-float" target="_blank">
+    💬 WhatsApp: 927 447 789
   </a>
 
   <!-- Pie de página -->
   <footer>
-    <p>© 2026 DENSI GAS - Expertos en Energía. Todos los derechos reservados.</p>
+    <p>© 2026 DENSI GAS - Expertos en Energía | Villa El Salvador, Lima - Perú</p>
+    <p>Contacto: +51 927 447 789 | administracion@carhumza.com.pe</p>
   </footer>
+
+  <script>
+    function abrirFoto(elemento) {
+      const img = elemento.querySelector('img');
+      const texto = elemento.querySelector('.gallery-caption').innerText;
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-text').innerText = texto;
+      document.getElementById('lightbox').classList.add('active');
+    }
+    function cerrarFoto() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+  </script>
 
 </body>
 </html>
