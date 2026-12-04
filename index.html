@@ -1,240 +1,39 @@
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+name: Deploy static content to Pages
 
-<title>DENSIGAS | Expertos en Energía</title>
-<meta name="description" content="DENSIGAS. Combustibles, GLP, instalaciones, asesoramiento, trámites y accesorios. Villa El Salvador, Lima, Perú.">
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
-<style>
-:root{
---navy:#123D2B;
---blue:#1B5138;
---green:#287A4B;
---orange:#F9A65A;
---light:#FFF8ED;
---text:#243446;
-}
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;color:var(--text)}
-header{
-background:#fff;
-padding:15px 7%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:20px;
-position:sticky;
-top:0;
-z-index:10;
-box-shadow:0 3px 20px #00000012;
-}
-.logo{width:210px;max-width:45%;height:auto}
-nav{display:flex;gap:25px;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--navy);font-weight:bold;font-size:14px}
-nav a:hover{color:var(--green)}
-.hero{
-min-height:620px;
-background-color:#123D2B;
-background-image:linear-gradient(90deg,#123D2BF2,#123D2B70),url('./densigas-banner.webp.jpg');
-background-position:center;
-background-size:cover;
-background-repeat:no-repeat;
-display:flex;
-align-items:center;
-padding:80px 8%;
-color:white
-}
-.hero-content{max-width:750px}
-.label{color:var(--orange);font-weight:bold;letter-spacing:3px;text-transform:uppercase;font-size:13px}
-h1{font-size:clamp(38px,6vw,72px);line-height:1.08;margin:25px 0}
-h1 span{color:var(--orange)}
-.hero p{font-size:18px;line-height:1.8;color:#e1e8ef;max-width:650px;margin-bottom:30px}
-.btn{display:inline-block;background:var(--orange);color:#123D2B;text-decoration:none;padding:16px 25px;border-radius:5px;font-weight:bold;margin:5px;transition:.3s}
-.btn:hover{transform:translateY(-3px);background:var(--green);color:white}
-.btn.secondary{border:1px solid white;background:transparent;color:white}
-section{padding:90px 8%}
-.title{text-align:center;margin-bottom:45px}
-.title small{color:var(--green);font-weight:bold;letter-spacing:3px}
-h2{font-size:clamp(28px,4vw,42px);color:var(--navy);margin:15px 0}
-.title p{max-width:720px;margin:auto;line-height:1.8;color:#718092}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-.about img{width:100%;border-radius:10px}
-.about p{line-height:1.9;margin:18px 0}
-.services{background:var(--light)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:25px}
-.card{background:white;padding:35px;border-radius:9px;border:1px solid #e7ebef;transition:.3s}
-.card:hover{transform:translateY(-7px);box-shadow:0 15px 35px #0000000d}
-.card .icon{font-size:38px;margin-bottom:20px}
-.card h3{color:var(--navy);margin-bottom:15px;font-size:20px}
-.card p{color:#718092;line-height:1.8}
-.banner{background:var(--navy);color:white;text-align:center}
-.banner h2{color:white}
-.banner p{line-height:1.9;color:#dce4ed;max-width:750px;margin:15px auto}
-.banner strong{color:var(--orange)}
-.contact{text-align:center}
-.contacts{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin:40px 0}
-.contact-box{background:var(--light);padding:30px;border-radius:8px;min-width:250px}
-.contact-box h3{margin-bottom:15px;color:var(--navy)}
-.contact-box a{color:var(--green);line-height:2;overflow-wrap:anywhere}
-footer{background:#0B2419;color:#c0cbd6;text-align:center;padding:35px 20px}
-footer img{width:190px;background:white;padding:8px;border-radius:5px;margin-bottom:20px}
-footer p{line-height:2}
-.whatsapp{position:fixed;bottom:22px;right:22px;background:#20bd5a;color:white;text-decoration:none;padding:16px 23px;border-radius:40px;font-weight:bold;box-shadow:0 5px 20px #0003;z-index:15}
-@media(max-width:750px){
-header{flex-direction:column}
-.logo{max-width:230px;width:70%}
-nav{justify-content:center;gap:15px}
-.hero{min-height:520px;padding:65px 7%}
-section{padding:65px 7%}
-.about{grid-template-columns:1fr}
-}
-</style>
-</head>
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
-<body>
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
-<header>
-<img class="logo" src="./densigas-logo.webp.jpg" alt="DENSIGAS Expertos en Energía">
-<nav>
-<a href="#inicio">Inicio</a>
-<a href="#empresa">Empresa</a>
-<a href="#servicios">Servicios</a>
-<a href="#contacto">Contacto</a>
-</nav>
-</header>
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
 
-<main>
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-<section class="hero" id="inicio">
-<div class="hero-content">
-<span class="label">Expertos en energía</span>
-<h1>Soluciones energéticas.<br><span>Confianza que impulsa.</span></h1>
-<p>
-En DENSIGAS ofrecemos combustibles, GLP, instalaciones,
-asesoramiento y soluciones especializadas para acompañar
-las necesidades de nuestros clientes.
-</p>
-<a href="#servicios" class="btn">Descubre nuestros servicios</a>
-<a href="#contacto" class="btn secondary">Contáctanos</a>
-</div>
-</section>
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
 
-<section id="empresa">
-<div class="about">
-<div>
-<span class="label">Conócenos</span>
-<h2>Experiencia y compromiso en energía</h2>
-<p>
-DENSIGAS es una empresa dedicada a brindar soluciones
-relacionadas con combustibles y Gas Licuado de Petróleo.
-</p>
-<p>
-Contamos con dos estaciones de servicio y ofrecemos
-servicios vinculados al GLP, instalaciones, asesoramiento,
-trámites y comercialización de accesorios.
-</p>
-<p>
-Nuestro objetivo es atender las necesidades de nuestros
-clientes con compromiso, profesionalismo y confianza.
-</p>
-<a class="btn" href="#contacto">Conversemos</a>
-</div>
-<div>
-<img src="./densigas-banner.webp.jpg" alt="DENSIGAS soluciones energéticas">
-</div>
-</div>
-</section>
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
 
-<section class="services" id="servicios">
-<div class="title">
-<small>NUESTRAS SOLUCIONES</small>
-<h2>Todo lo que necesitas en energía</h2>
-<p>Conoce nuestras principales líneas de servicio y comunícate con nuestro equipo para recibir información.</p>
-</div>
-
-<div class="grid">
-<div class="card">
-<div class="icon">⛽</div>
-<h3>Combustibles</h3>
-<p>Comercialización de combustibles mediante nuestras estaciones de servicio.</p>
-</div>
-<div class="card">
-<div class="icon">🔥</div>
-<h3>Venta de GLP</h3>
-<p>Soluciones comerciales relacionadas con Gas Licuado de Petróleo.</p>
-</div>
-<div class="card">
-<div class="icon">🔧</div>
-<h3>Instalaciones GLP</h3>
-<p>Servicios de instalación de sistemas GLP y atención a requerimientos relacionados.</p>
-</div>
-<div class="card">
-<div class="icon">📋</div>
-<h3>Asesoramiento y trámites</h3>
-<p>Orientación y apoyo en gestiones relacionadas con GLP.</p>
-</div>
-<div class="card">
-<div class="icon">⚙️</div>
-<h3>Accesorios GLP</h3>
-<p>Comercialización de accesorios y productos para sistemas GLP.</p>
-</div>
-<div class="card">
-<div class="icon">🤝</div>
-<h3>Atención personalizada</h3>
-<p>Contáctanos para conocer nuestros servicios y recibir información.</p>
-</div>
-</div>
-</section>
-
-<section class="banner">
-<span class="label">Nuestra presencia</span>
-<h2>Dos estaciones de servicio</h2>
-<p>
-DENSIGAS cuenta con <strong>dos estaciones de servicio</strong>
-y presencia en Villa El Salvador, Lima, Perú.
-</p>
-<a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=DENSIGAS+Villa+El+Salvador+Lima">Consultar ubicación</a>
-</section>
-
-<section class="contact" id="contacto">
-<div class="title">
-<small>ESTAMOS PARA AYUDARTE</small>
-<h2>Hablemos de energía</h2>
-<p>¿Necesitas información sobre combustibles, GLP, instalaciones, accesorios o trámites? Nuestro equipo está listo para atenderte.</p>
-</div>
-
-<div class="contacts">
-<div class="contact-box">
-<h3>📱 WhatsApp</h3>
-<a href="https://wa.me/51954599269">+51 954 599 269</a><br>
-<a href="https://wa.me/51956131906">+51 956 131 906</a>
-</div>
-<div class="contact-box">
-<h3>✉ Correo empresarial</h3>
-<a href="mailto:administracion@carhumza.com.pe">administracion@carhumza.com.pe</a>
-</div>
-<div class="contact-box">
-<h3>📍 Ubicación</h3>
-<p>Villa El Salvador<br>Lima, Perú</p>
-</div>
-</div>
-
-<a class="btn" href="https://wa.me/51954599269?text=Hola%20DENSIGAS%2C%20quisiera%20informaci%C3%B3n." target="_blank">Escríbenos ahora</a>
-</section>
-
-</main>
-
-<footer>
-<img src="./densigas-logo.webp.jpg" alt="Logo DENSIGAS">
-<p>Expertos en Energía</p>
-<p>Villa El Salvador · Lima · Perú</p>
-<p>© 2026 DENSIGAS. Todos los derechos reservados.</p>
-</footer>
-
-<a class="whatsapp" href="https://wa.me/51954599269" target="_blank">WhatsApp</a>
-
-</body>
-</html>
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
