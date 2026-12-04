@@ -1,39 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Densigas - Página Oficial</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; color: #333; }
+    header { background: #0b3c5d; color: white; padding: 15px 30px; display: flex; align-items: center; gap: 15px; }
+    header img { height: 50px; border-radius: 6px; }
+    .banner { width: 100%; max-height: 400px; object-fit: cover; display: block; }
+    main { max-width: 1000px; margin: 40px auto; padding: 0 20px; text-align: center; }
+    .btn { display: inline-block; background: #25d366; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 20px; }
+    footer { background: #f4f4f4; text-align: center; padding: 20px; margin-top: 50px; font-size: 14px; }
+  </style>
+</head>
+<body>
 
-name: Deploy static content to Pages
+  <header>
+    <img src="densigas-logo.webp.jpg" alt="Logo Densigas">
+    <h1>Densigas</h1>
+  </header>
 
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+  <img class="banner" src="densigas-banner.webp.jpg" alt="Banner Densigas">
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+  <main>
+    <h2>Bienvenidos a Densigas</h2>
+    <p>Soluciones confiables y seguras para tu hogar y empresa.</p>
+    <a class="btn" href="#contacto">Contáctanos</a>
+  </main>
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
+  <footer id="contacto">
+    <p>© 2026 Densigas. Todos los derechos reservados.</p>
+  </footer>
 
-jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+</body>
+</html>
